@@ -1,0 +1,43 @@
+[v-cloak] {
+  display: none;
+}
+
+.vue-modal {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: none;
+}
+
+.vue-modal.modal-fade-enter-active,
+.vue-modal.modal-fade-leave-active {
+  transition: opacity 180ms ease;
+}
+
+.vue-modal.modal-fade-enter-from,
+.vue-modal.modal-fade-leave-to {
+  opacity: 0;
+}
+
+.vue-modal .modal-box {
+  transform: translateY(0) scale(1);
+}
+
+.vue-modal.modal-fade-enter-active .modal-box,
+.vue-modal.modal-fade-leave-active .modal-box {
+  transition: transform 180ms ease;
+}
+
+.vue-modal.modal-fade-enter-from .modal-box,
+.vue-modal.modal-fade-leave-to .modal-box {
+  transform: translateY(0.75rem) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vue-modal.modal-fade-enter-active,
+  .vue-modal.modal-fade-leave-active,
+  .vue-modal.modal-fade-enter-active .modal-box,
+  .vue-modal.modal-fade-leave-active .modal-box {
+    transition-duration: 0.01ms;
+  }
+}

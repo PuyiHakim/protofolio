@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Test Frontend #2 — Vue</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://unpkg.com/vue@3.5.46/dist/vue.global.prod.js"></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div id="app" v-cloak>
+      <nav aria-label="Navigasi utama">
+        <div class="container">
+          <button
+            class="nav-login"
+            id="open-login"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="login-modal"
+            @click="openModal"
+          >
+            Login
+          </button>
+        </div>
+      </nav>
+
+      <main class="container page-content">
+        <h1>Selamat datang</h1>
+        <p>Klik Login untuk membuka form.</p>
+      </main>
+
+      <Transition name="modal-fade">
+        <div
+          v-show="isOpen"
+          class="modal vue-modal"
+          id="login-modal"
+          :aria-hidden="!isOpen"
+          @click.self="closeModal"
+          @keydown.esc="closeModal"
+          @keydown.tab="trapFocus"
+        >
+          <section
+            class="modal-box"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="login-title"
+            tabindex="-1"
+          >
+            <div class="modal-header">
+              <h2 id="login-title">Masuk</h2>
+              <button
+                class="modal-close"
+                id="close-login"
+                type="button"
+                aria-label="Tutup modal"
+                @click="closeModal"
+              >
+                &times;
+              </button>
+            </div>
+
+            <form id="login-form" @submit.prevent="submitLogin">
+              <div class="form-control">
+                <label for="email">Email</label>
+                <input
+                  ref="emailInput"
+                  v-model="email"
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-input"
+                  placeholder="john@example.com"
+                  autocomplete="email"
+                />
+              </div>
+              <div class="form-control">
+                <label for="password">Password</label>
+                <input
+                  v-model="password"
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="form-input"
+                  autocomplete="current-password"
+                />
+              </div>
+              <div class="form-actions">
+                <button class="btn" id="cancel-login" type="button" @click="closeModal">
+                  Batal
+                </button>
+                <button class="btn btn-primary" type="submit">Masuk</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </Transition>
+    </div>
+  </body>
+</html>
