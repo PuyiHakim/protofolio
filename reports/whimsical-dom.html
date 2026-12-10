@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html class="us-theme-dark-eddd5437"><head><meta charset="utf-8"><meta content="ie=edge" http-equiv="x-ua-compatible"><meta content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"><title>Whimsical</title><link href="/s/images/apple-touch-icon-180_df3b1343f6670c1fe2d90b1e1425bb08.png" rel="apple-touch-icon" sizes="180x180"><script data-manifest="/a/manifest_442927702.json" nonce="">(function () {
+  // Keep manifest updates for installed apps without promoting installs in tabs.
+  // Fullscreen alone is not an installed-app signal: browser tabs can use it too.
+  if (
+    navigator.standalone ||
+    window.matchMedia(
+      "(display-mode: standalone), (display-mode: minimal-ui), (display-mode: window-controls-overlay)"
+    ).matches
+  ) {
+    var manifest = document.createElement("link");
+    manifest.rel = "manifest";
+    manifest.href = document.currentScript.getAttribute("data-manifest");
+    document.head.appendChild(manifest);
+  }
+})();
+</script><link href="/favicons/wx-whimsical-board-v3-dark-purple@2x.png" rel="icon" sizes="32x32" type="image/png"><link href="https://whimsical.com/releases/feeds/main" rel="alternate" title="Whimsical Product Updates" type="application/atom+xml"><link href="/s/css/fonts.min_d508e59dc0f7eb1daed870f91f125d50.css" rel="stylesheet"><link href="https://whimsical.com/gradin-test-frontend-developer-9gTZqgiAx7XeBF8BeWCQJV" rel="canonical"><meta content="Whimsical combines whiteboards and docs in an all-in-one collaboration hub." name="description"><meta content="Gradin Test - Frontend Developer" property="og:title"><meta content="website" property="og:type"><meta content="en_US" property="og:locale"><meta content="Whimsical" property="og:site_name"><meta content="https://imgr.whimsical.com/thumbnails/9gTZqgiAx7XeBF8BeWCQJV/S3YAKnBzQgzqT7mep5Q9V4" property="og:image"><meta content="Whimsical combines whiteboards and docs in an all-in-one collaboration hub." property="og:description"><meta content="https://whimsical.com/gradin-test-frontend-developer-9gTZqgiAx7XeBF8BeWCQJV" property="og:url"><meta content="@whimsical" name="twitter:site"><meta content="summary_large_image" name="twitter:card"><meta content="https://imgr.whimsical.com/thumbnails/9gTZqgiAx7XeBF8BeWCQJV/S3YAKnBzQgzqT7mep5Q9V4" name="twitter:image"><meta content="Gradin Test - Frontend Developer" name="twitter:title"><meta content="Whimsical combines whiteboards and docs in an all-in-one collaboration hub." name="twitter:description"><link href="https://whimsical.com/api/oembed?format=json&amp;url=https%3A%2F%2Fwhimsical.com%2Ffrontend-developer-9gTZqgiAx7XeBF8BeWCQJV" rel="alternate" title="Whimsical oEmbed Profile" type="text/json+oembed"><script nonce="">// Suppress automatic install prompts independently of service worker support.
+window.addEventListener("beforeinstallprompt", function (event) {
+  event.preventDefault();
+});
+</script><script src="https://browser.sentry-cdn.com/10.45.0/bundle.tracing.min.js" integrity="sha384-ZE5gmGUOoa9DS6XtledlDlf2IcepU+WXjngGpQw1iHa8mYdrTk5G1KBqehdaA+K3" crossorigin="anonymous" nonce=""></script>
+<script nonce="">
+   
+
+   
+   try { Error.stackTraceLimit = 100000; } catch (e) {}
+
+   
+   var whimCrawler = false;
+   try { whimCrawler = /[(;]\s*\+https?:\/\//i.test(navigator.userAgent || ""); } catch (e) {}
+
+   window.Sentry.init({
+     dsn: "https://32c54650e5c6438a83f65990accef5c1@o596406.ingest.sentry.io/6692856",
+     integrations: [Sentry.browserTracingIntegration()],
+     
+     tracesSampleRate: 0.01,
+     release: "9128bbe37f54489b917124a5327d701eee273289",
+     environment: "production",
+     initialScope: {tags: {mode: "default"}},
+     
+     beforeSendTransaction: function (event) {
+       return whimCrawler ? null : event;
+     },
+     ignoreErrors: [
+       
+       /Java object is gone/,
+       
+       /Java bridge method invocation error/,
+       
+       /Object Not Found Matching Id:\d+, MethodName:update, ParamCount:4/,
+       
+       /ResizeObserver loop completed with undelivered notifications/,
+       /ResizeObserver loop limit exceeded/,
+     ],
+     
+     beforeSend: function (event, hint) {
+       if (whimCrawler) {
+         return null;
+       }
+       try {
+         var ex = hint && hint.originalException;
+         var exVal = event.exception && event.exception.values && event.exception.values[0];
+         var msg = (ex && ex.message) || (exVal && exVal.value) || event.message || "";
+         if (/Maximum call stack size exceeded/i.test(msg)) {
+           var hasStack = !!(ex && ex.stack);
+           var origin = !ex ? "no-error-object" : (hasStack ? "has-stack" : "empty-stack");
+           var lines = hasStack ? String(ex.stack).split("\n") : null;
+           
+           if (hasStack
+               && lines.length > 20
+               && String(ex.stack).indexOf("://") === -1
+               && !/:\d+:\d+/.test(ex.stack)) {
+             return null;
+           }
+
+           
+           var htmlClass = document.documentElement.classList;
+           var translated = htmlClass.contains("translated-ltr")
+                            || htmlClass.contains("translated-rtl")
+                            || (event.tags && event.tags["whim.translated"] === "chrome-translate");
+           var userAgent = navigator.userAgent || "";
+           var iosBrowser = /iP(?:hone|ad|od)/.test(userAgent)
+                            || (/Macintosh/.test(userAgent) && navigator.maxTouchPoints > 1);
+           var iosGoogleBrowser = iosBrowser && /(?:CriOS|GSA)\//.test(userAgent);
+           if (hasStack
+               && lines.length > 20
+               && iosBrowser
+               && (translated || iosGoogleBrowser)) {
+             var documentFrameCounts = Object.create(null);
+             for (var i = 0; i < lines.length; i++) {
+               var frame = lines[i].match(/^(?:[^@]*)@(.+):\d+:\d+$/);
+               if (!frame) continue;
+               try {
+                 var frameUrl = new URL(frame[1], window.location.href);
+                 if (frameUrl.origin === window.location.origin
+                     && !/\.js$/i.test(frameUrl.pathname)) {
+                   documentFrameCounts[lines[i]] = (documentFrameCounts[lines[i]] || 0) + 1;
+                 }
+               } catch (e) {}
+             }
+             var repeatedDocumentFrames = Object.keys(documentFrameCounts)
+               .filter(function (frame) { return documentFrameCounts[frame] >= 10; });
+             if (repeatedDocumentFrames.length >= 2) {
+               return null;
+             }
+           }
+
+           event.extra = Object.assign({}, event.extra, {
+             "raw-error-type": (ex && ex.constructor && ex.constructor.name) || null,
+             "raw-error-string": ex ? String(ex) : "<no originalException; onerror error=null>",
+             "raw-stack-frames": lines ? lines.length : 0,
+             "raw-stack-head": lines ? lines.slice(0, 15).join("\n").slice(0, 2000)
+                                     : (ex ? "<empty .stack>" : "<no originalException; onerror error=null>"),
+             
+             "raw-stack-tail": (lines && lines.length > 15) ? lines.slice(-40).join("\n").slice(-4000) : null
+           });
+           event.tags = Object.assign({}, event.tags, { "whim.overflow-origin": origin });
+         }
+       } catch (e) {}
+       return event;
+     },
+   });
+</script>
+<script nonce="">(function () {
+  var attributionParam = /^(utm_.+|ref|source|gclid|gbraid|wbraid|msclkid|fbclid|twclid)$/;
+  var utms = [];
+  new URLSearchParams(location.search).forEach(function (value, key) {
+    if (key.indexOf('utm_') === 0) utms.push([key, value]);
+  });
+  function trackedUrl(withLandingUtms) {
+    var url = new URL(location.pathname, location.origin);
+    new URLSearchParams(location.search).forEach(function (value, key) {
+      if (attributionParam.test(key)) url.searchParams.append(key, value);
+    });
+    if (withLandingUtms) {
+      utms.forEach(function (p) { if (!url.searchParams.has(p[0])) url.searchParams.append(p[0], p[1]); });
+    }
+    return url.href;
+  }
+  // u is a getter, because Plausible reads it when it sends the event: a queued
+  // call waits for the deferred script, after the auth pages strip their params.
+  function withTrackedUrl(options, withLandingUtms) {
+    var result = { get u() { return trackedUrl(withLandingUtms); } };
+    for (var key in options) if (key !== 'u') result[key] = options[key];
+    return result;
+  }
+  // Calls before the tracker loads wait in q, which it sends on load. It then
+  // replaces window.plausible, so this wraps the tracker it installed.
+  var tracker;
+  var queue = [];
+  function send(name, options) {
+    if (tracker) tracker(name, options); else queue.push([name, options]);
+  }
+  function plausible(name, options) { send(name, withTrackedUrl(options)); }
+  plausible.q = queue;
+  window.plausible = plausible;
+  document.addEventListener('load', function onLoad() {
+    if (window.plausible === plausible || !window.plausible.l) return;
+    tracker = window.plausible;
+    window.plausible = plausible;
+    document.removeEventListener('load', onLoad, true);
+  }, true);
+  var lastPath;
+  function pageview(isNavigation) {
+    if (isNavigation && lastPath === location.pathname) return;
+    send('pageview', withTrackedUrl(undefined, !lastPath));
+    lastPath = location.pathname;
+  }
+  var pushState = history.pushState;
+  history.pushState = function () {
+    pushState.apply(this, arguments);
+    pageview(true);
+  };
+  window.addEventListener('popstate', function () { pageview(true); });
+  if (document.visibilityState === 'hidden' || document.visibilityState === 'prerender') {
+    document.addEventListener('visibilitychange', function () {
+      if (!lastPath && document.visibilityState === 'visible') pageview();
+    });
+  } else {
+    pageview();
+  }
+  window.addEventListener('pageshow', function (e) { if (e.persisted) pageview(); });
+})();</script><script data-domain="whimsical.com" defer="" nonce="" src="https://plausible.io/js/script.manual.js"></script><script nonce="" src="/s/js/gate.min_d8a2baaeb8989e4bd130c572c77bdeb7.js"></script><script nonce="">try {wh.init({"API":"","T":true,"CID":"069ffcf0-766c-48ee-82dd-8414d7fe7ea0"})}catch(e){console.error(e)}</script><meta content="noindex, nofollow" name="robots"><script nonce="">(function(){var m=(document.cookie.match(/(?:^|; )whicm=([^;]*)/)||[,"system"])[1];if(!/^(?:dark|light|system|whimsy)$/.test(m))m="system";m={"whimsy":"light"}[m]||m;var e=m==="system"?(matchMedia('(prefers-color-scheme: dark)').matches?"dark":"light"):m;var r=document.documentElement;var themes={"light":"us-theme-light-84dc03b4","dark":"us-theme-dark-eddd5437"};r.classList.add(themes[e]);})();</script><style nonce="">@layer theme,base,components,variants;@layer theme{:root{--us-bg-page-b93984ee:oklch(98% 0.0025 248);--us-fg-base-3a2db074:oklch(33% 0.029558 248);}}@layer theme{:root.us-theme-dark-eddd5437,.us-theme-dark-eddd5437{--us-bg-page-b93984ee:oklch(20% 0.0201 248);--us-fg-base-3a2db074:oklch(100% 0 248);}}@layer theme{:root.us-theme-light-84dc03b4,.us-theme-light-84dc03b4{--us-bg-page-b93984ee:oklch(98% 0.0025 248);--us-fg-base-3a2db074:oklch(33% 0.029558 248);}}</style><script nonce="" type="importmap">{"imports":{"https://whimsical.com/s/app/inspector/":"https://inspector.whimsical.net/s/app/inspector/","https://inspector.whimsical.net/s/app/assets/":"https://whimsical.com/s/app/assets/"}}</script><link href="/s/css/bundle.min_f651a15c73f454500f99021e83fb3331.css" id="bundle-css" rel="stylesheet"><style type="text/css">.contextbar-theme-dark {
+  --button: oklch(68% 0.112508 184);
+  --button-hover: oklch(70% 0.1129 184);
+  --background: oklch(33% 0.029558 248);
+  --background-dark: oklch(20% 0.0201 248);
+  --selected: oklch(58% 0.230702 301);
+  --menu-separator: oklch(47% 0.032202 248 / 30%);
+  --selected-hover: oklch(51% 0.255129 301);
+  --input-background: oklch(20% 0.0201 248);
+  --menu-item-hover: oklch(47% 0.032202 248);
+  --hover: oklch(20% 0.0201 248);
+  --subopts: oklch(72% 0.154803 301);
+  --button-focus-ring: oklch(73% 0.108778 184);
+}
+
+.contextbar-theme-boards {
+  --button: oklch(68% 0.112508 184);
+  --button-hover: oklch(70% 0.1129 184);
+  --background: oklch(33% 0.029558 248);
+  --background-dark: oklch(20% 0.0201 248);
+  --selected: oklch(61% 0.148288 249);
+  --menu-separator: oklch(47% 0.032202 248 / 30%);
+  --selected-hover: oklch(57% 0.147807 249);
+  --input-background: oklch(20% 0.0201 248);
+  --menu-item-hover: oklch(47% 0.032202 248);
+  --hover: oklch(20% 0.0201 248);
+  --subopts: oklch(76% 0.091986 249);
+  --button-focus-ring: oklch(73% 0.108778 184);
+}
+
+.contextbar-theme-pages {
+  --button: oklch(61% 0.148288 249);
+  --button-hover: oklch(65% 0.136676 249);
+  --background: oklch(33% 0.029558 248);
+  --background-dark: oklch(25% 0.023373 248);
+  --selected: oklch(61% 0.148288 249);
+  --menu-separator: oklch(47% 0.032202 248 / 30%);
+  --selected-hover: oklch(57% 0.147807 249);
+  --input-background: oklch(20% 0.0201 248);
+  --menu-item-hover: oklch(47% 0.032202 248);
+  --hover: oklch(20% 0.0201 248);
+  --subopts: oklch(76% 0.091986 249);
+  --button-focus-ring: oklch(69% 0.119271 249);
+}
+
+.contextbar-theme-light {
+  --button: oklch(68% 0.112508 184);
+  --button-hover: oklch(70% 0.1129 184);
+  --background: oklch(47% 0.032202 248);
+  --background-dark: oklch(40% 0.0333 248);
+  --selected: oklch(62% 0.212526 301);
+  --menu-separator: oklch(62% 0.028346 248 / 25%);
+  --selected-hover: oklch(54% 0.2478 301);
+  --input-background: oklch(40% 0.0333 248);
+  --menu-item-hover: oklch(68% 0.112508 184);
+  --hover: oklch(40% 0.0333 248);
+  --subopts: oklch(72% 0.154803 301);
+  --button-focus-ring: oklch(73% 0.108778 184);
+}</style></head><body translate="no"><div id="root"><div class="us-095ad1d2 us-4c8942f4 us-687a0a88 us-e00b4d36"><div class="us-c81d7389 us-9adb8d55 us-18c54492 us-095ad1d2 us-53606eab us-44a0e978 us-4286499f us-af9ddb49 us-2c0f3c06 us-a7b331c0 us-e2682575" aria-live="polite" role="status" aria-label="Loading…" style="gap: 4px;"><svg class="us-8c73a160" fill="currentColor" height="12" width="12" viewBox="0 0 18 18" preserveAspectRatio="xMidYMid" style="animation-delay: 0s;"><path d="M0,9 L9,0 L18,9 L9,18 z"></path></svg><svg class="us-8c73a160" fill="currentColor" height="12" width="12" viewBox="0 0 18 18" preserveAspectRatio="xMidYMid" style="animation-delay: 0.33s;"><path d="M0,9 L9,0 L18,9 L9,18 z"></path></svg><svg class="us-8c73a160" fill="currentColor" height="12" width="12" viewBox="0 0 18 18" preserveAspectRatio="xMidYMid" style="animation-delay: 0.67s;"><path d="M0,9 L9,0 L18,9 L9,18 z"></path></svg></div><input id="prefocus" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" tabindex="-1" class="us-29a0b051 us-ec45943e us-6c46b22e us-a0802395 us-0fa42ad8" type="text"></div></div><link crossorigin="anonymous" href="/s/app/assets/defineProperty-CAif2BZn.js" nonce="" rel="modulepreload"><link crossorigin="anonymous" href="/s/app/assets/menu-B4klfSVo.js" nonce="" rel="modulepreload"><link crossorigin="anonymous" href="/s/app/assets/highlight-DQxlZZfp.js" nonce="" rel="modulepreload"><link crossorigin="anonymous" href="/s/app/assets/notifications-kampbo9g.js" nonce="" rel="modulepreload"><link crossorigin="anonymous" href="/s/app/assets/state-CE7NeHPt.js" nonce="" rel="modulepreload"><link crossorigin="anonymous" href="/s/app/assets/guests-DJ73b52D.js" nonce="" rel="modulepreload"><link crossorigin="anonymous" href="/s/app/assets/pages-CcR7QvW5.js" nonce="" rel="modulepreload"><link crossorigin="anonymous" href="/s/app/assets/views-YqFXTKKn.js" nonce="" rel="modulepreload"><script crossorigin="anonymous" nonce="" src="/s/app/assets/app.main-ZS1XfM-k.js" type="module"></script><script nonce="">window.onload=function(){if(typeof app=='undefined' || typeof app.main=='undefined'){document.getElementById('root').insertAdjacentHTML('afterbegin', '<div class="load-error"><div>Sorry, the application did not load successfully. ¯\\_(ツ)_/¯</div><a href=".">Try Again</a></div>')}else{app.main.init({"stripe-publishable-key":"pk_live_7SXLlrWc9L9TVHEPdCJc9dEE","sentry-dsn":"https://32c54650e5c6438a83f65990accef5c1@o596406.ingest.sentry.io/6692856","cid":"069ffcf0-766c-48ee-82dd-8414d7fe7ea0","server":{"url":"https://whimsical.com"},"api-url":"","stylesheets":{"bundle":{"href":"/s/css/bundle.min_f651a15c73f454500f99021e83fb3331.css","id":"bundle-css"},"fonts":{"href":"/s/css/fonts.min_d508e59dc0f7eb1daed870f91f125d50.css"}},"e2e?":null,"stripe":null,"report-slow-events-threshold":5000,"team-home":{"board-template-id":"f1e69be2-4b3e-4a0a-bf47-1bbe3edb2bff","doc-template-id":"b1d74511-628d-4936-8904-c417253bebec"},"desktop-app-client-id":"d198c625-43bb-4573-af50-c0453ec2d3df","cloudflare-turnstile-site-key":"0x4AAAAAABmZaGeofY8Nxy_I","environment":"production","imager-url":"https://imgr.whimsical.com","hide-details-folder-ids":["5dd61558-fa14-4b41-995f-d6a87045b290","3b448d89-0d4d-47ae-962b-61b29d20f2af"],"standard-template-folder-id":"5dd61558-fa14-4b41-995f-d6a87045b290"})}}</script><script nonce="">(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.nonce='Ai2x0QIlESuV59fRtk5pq1XP64+ukLJ7InNadODOXKc=';d.innerHTML="window.__CF$cv$params={r:'a5d4074a2824145b',t:'MTc5NTE0MTc4Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5d4074a2824145b',a=document.createElement('script');a.nonce='Ai2x0QIlESuV59fRtk5pq1XP64+ukLJ7InNadODOXKc=';a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;"></iframe></body></html>

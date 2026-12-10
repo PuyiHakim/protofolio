@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@source "../index.html";
+
+@theme {
+  --color-paper: #f5f5ee;
+  --color-surface: #fffefa;
+  --color-surface-muted: #e8ece3;
+  --color-ink: #20362f;
+  --color-ink-soft: #52645b;
+  --color-ink-muted: #657269;
+  --color-forest: #1f4a3c;
+  --color-forest-deep: #173c32;
+  --color-leaf: #d4e78e;
+  --color-ochre: #d7ad63;
+  --color-line: #d6ddd2;
+  --color-focus: #b04729;
+  --font-sans: "DM Sans", "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  --font-display: "Iowan Old Style", "Baskerville", "Palatino Linotype", Georgia, serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 30px; }
+  body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  img, svg { display: block; max-width: 100%; }
+  a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: 2px; }
+  ::selection { color: var(--color-forest-deep); background: var(--color-leaf); }
+}
+
+@layer components {
+  .wordmark { color: var(--color-forest-deep); font-family: var(--font-display); font-size: 36px; font-weight: 700; letter-spacing: -.09em; line-height: 1; text-decoration: none; }
+  .eyebrow, .section-index, .feature-number, .visual-index, .footer-bottom { font-size: 10px; font-weight: 700; letter-spacing: .14em; line-height: 1.4; }
+  .section-index { color: var(--color-ink-muted); }
+  .button-primary { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 22px; padding: 0 18px; color: white; background: var(--color-forest); font-size: 12px; font-weight: 700; text-decoration: none; transition: background .2s, transform .2s; }
+  .button-primary:hover { background: #2d614f; transform: translateY(-2px); }
+  .award-label { color: #fffef9; font-family: var(--font-display); font-size: 20px; line-height: 1.15; }
+  .award-label span { display: block; margin-top: 7px; color: #c9d7c8; font-family: var(--font-sans); font-size: 9px; font-weight: 500; letter-spacing: .06em; }
+  .utility-ornament { display: grid; width: 34px; height: 34px; place-items: center; color: var(--color-forest-deep); background: var(--color-leaf); font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

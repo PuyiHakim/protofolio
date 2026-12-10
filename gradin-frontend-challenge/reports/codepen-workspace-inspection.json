@@ -1,0 +1,178 @@
+{
+  "date": "2026-11-24T08:58:20.213Z",
+  "browser": "Chrome/158.0.8127.38",
+  "imports": {
+    "vanilla": {
+      "checks": [
+        {
+          "viewport": 320,
+          "horizontalOverflow": false,
+          "h1Count": 1,
+          "imageCount": 5,
+          "brokenImages": [],
+          "embeddedImages": 5,
+          "missingAnchorTargets": [],
+          "localStylesheetLoaded": true,
+          "frameworkStylesheetLoaded": false,
+          "pageHeight": 3947
+        },
+        {
+          "viewport": 390,
+          "horizontalOverflow": false,
+          "h1Count": 1,
+          "imageCount": 5,
+          "brokenImages": [],
+          "embeddedImages": 5,
+          "missingAnchorTargets": [],
+          "localStylesheetLoaded": true,
+          "frameworkStylesheetLoaded": false,
+          "pageHeight": 4071
+        },
+        {
+          "viewport": 1440,
+          "horizontalOverflow": false,
+          "h1Count": 1,
+          "imageCount": 5,
+          "brokenImages": [],
+          "embeddedImages": 5,
+          "missingAnchorTargets": [],
+          "localStylesheetLoaded": true,
+          "frameworkStylesheetLoaded": false,
+          "pageHeight": 3457,
+          "screenshot": "D:\\protofolio\\gradin-frontend-challenge\\reports\\codepen-export-vanilla-full.png"
+        }
+      ],
+      "browserErrors": [],
+      "failedRequests": []
+    },
+    "tailwind": {
+      "checks": [
+        {
+          "viewport": 320,
+          "horizontalOverflow": false,
+          "h1Count": 1,
+          "imageCount": 5,
+          "brokenImages": [],
+          "embeddedImages": 5,
+          "missingAnchorTargets": [],
+          "localStylesheetLoaded": true,
+          "frameworkStylesheetLoaded": false,
+          "pageHeight": 4164
+        },
+        {
+          "viewport": 390,
+          "horizontalOverflow": false,
+          "h1Count": 1,
+          "imageCount": 5,
+          "brokenImages": [],
+          "embeddedImages": 5,
+          "missingAnchorTargets": [],
+          "localStylesheetLoaded": true,
+          "frameworkStylesheetLoaded": false,
+          "pageHeight": 4014
+        },
+        {
+          "viewport": 1440,
+          "horizontalOverflow": false,
+          "h1Count": 1,
+          "imageCount": 5,
+          "brokenImages": [],
+          "embeddedImages": 5,
+          "missingAnchorTargets": [],
+          "localStylesheetLoaded": true,
+          "frameworkStylesheetLoaded": false,
+          "pageHeight": 3399,
+          "screenshot": "D:\\protofolio\\gradin-frontend-challenge\\reports\\codepen-export-tailwind-full.png"
+        }
+      ],
+      "browserErrors": [],
+      "failedRequests": []
+    },
+    "bootstrap": {
+      "checks": [
+        {
+          "viewport": 320,
+          "horizontalOverflow": false,
+          "h1Count": 1,
+          "imageCount": 5,
+          "brokenImages": [],
+          "embeddedImages": 5,
+          "missingAnchorTargets": [],
+          "localStylesheetLoaded": true,
+          "frameworkStylesheetLoaded": true,
+          "pageHeight": 4032
+        },
+        {
+          "viewport": 390,
+          "horizontalOverflow": false,
+          "h1Count": 1,
+          "imageCount": 5,
+          "brokenImages": [],
+          "embeddedImages": 5,
+          "missingAnchorTargets": [],
+          "localStylesheetLoaded": true,
+          "frameworkStylesheetLoaded": true,
+          "pageHeight": 4148
+        },
+        {
+          "viewport": 1440,
+          "horizontalOverflow": false,
+          "h1Count": 1,
+          "imageCount": 5,
+          "brokenImages": [],
+          "embeddedImages": 5,
+          "missingAnchorTargets": [],
+          "localStylesheetLoaded": true,
+          "frameworkStylesheetLoaded": true,
+          "pageHeight": 3402,
+          "screenshot": "D:\\protofolio\\gradin-frontend-challenge\\reports\\codepen-export-bootstrap-full.png"
+        }
+      ],
+      "browserErrors": [],
+      "failedRequests": []
+    },
+    "bulma": {
+      "checks": [
+        {
+          "viewport": 320,
+          "horizontalOverflow": false,
+          "h1Count": 1,
+          "imageCount": 5,
+          "brokenImages": [],
+          "embeddedImages": 5,
+          "missingAnchorTargets": [],
+          "localStylesheetLoaded": true,
+          "frameworkStylesheetLoaded": true,
+          "pageHeight": 3924
+        },
+        {
+          "viewport": 390,
+          "horizontalOverflow": false,
+          "h1Count": 1,
+          "imageCount": 5,
+          "brokenImages": [],
+          "embeddedImages": 5,
+          "missingAnchorTargets": [],
+          "localStylesheetLoaded": true,
+          "frameworkStylesheetLoaded": true,
+          "pageHeight": 4056
+        },
+        {
+          "viewport": 1440,
+          "horizontalOverflow": false,
+          "h1Count": 1,
+          "imageCount": 5,
+          "brokenImages": [],
+          "embeddedImages": 5,
+          "missingAnchorTargets": [],
+          "localStylesheetLoaded": true,
+          "frameworkStylesheetLoaded": true,
+          "pageHeight": 3402,
+          "screenshot": "D:\\protofolio\\gradin-frontend-challenge\\reports\\codepen-export-bulma-full.png"
+        }
+      ],
+      "browserErrors": [],
+      "failedRequests": []
+    }
+  }
+}
